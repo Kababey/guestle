@@ -1,0 +1,24 @@
+# Secrets for local development. Copy to `.dev.vars` (never commit it).
+# In production set them with `npx wrangler secret put <NAME>`, or fill them in
+# when deploying with the "Deploy to Cloudflare" button. Optional secrets can be
+# left empty or set to "none".
+#
+# For local development also add (these are normally vars in wrangler.jsonc):
+#   OWNER_EMAILS=owner@example.com
+#   DEV_LOGIN=true
+
+# Required — long random string. Generate with: openssl rand -hex 32
+APP_SECRET=change-me-to-a-long-random-string
+
+# Optional — API key for EMAIL_PROVIDER=brevo or resend
+EMAIL_API_KEY=
+
+# Optional — enables "Sign in with Google"
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+
+# Optional — protects the public registration form (pairs with TURNSTILE_SITE_KEY)
+TURNSTILE_SECRET_KEY=
+
+# Optional — bearer token for POST /api/webhooks/registrations
+WEBHOOK_SECRET=

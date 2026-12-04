@@ -1,0 +1,145 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+/* ── Design tokens ─────────────────────────────────────────────────────────────
+   Neutral surfaces plus one brand colour that each organisation sets in
+   Settings → Branding. --brand and --brand-fg are overwritten at runtime. */
+:root {
+  color-scheme: light;
+  --brand: #4f46e5;
+  --brand-fg: #ffffff;
+  --brand-soft: color-mix(in oklab, var(--brand) 10%, var(--surface));
+  --brand-line: color-mix(in oklab, var(--brand) 30%, var(--surface));
+
+  --bg: #f6f6f7;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --surface-3: #e9e9ec;
+  --fg: #18181b;
+  --muted: #52525b;
+  --subtle: #8b8b94;
+  --line: #e4e4e7;
+  --line-strong: #d4d4d8;
+
+  --success: #15803d;
+  --success-soft: #e8f6ec;
+  --danger: #c2410c;
+  --danger-strong: #dc2626;
+  --danger-soft: #fdeee7;
+  --warning: #a16207;
+  --warning-soft: #fdf5dd;
+  --info: #1d4ed8;
+  --info-soft: #e8effd;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
+  --shadow-md: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px -4px rgb(0 0 0 / 0.08);
+  --shadow-lg: 0 24px 48px -12px rgb(0 0 0 / 0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0c0c0e;
+    --surface: #151518;
+    --surface-2: #1c1c20;
+    --surface-3: #26262b;
+    --fg: #f4f4f5;
+    --muted: #b4b4bc;
+    --subtle: #7c7c86;
+    --line: #27272c;
+    --line-strong: #34343a;
+    --brand-soft: color-mix(in oklab, var(--brand) 18%, var(--surface));
+    --brand-line: color-mix(in oklab, var(--brand) 40%, var(--surface));
+
+    --success: #4ade80;
+    --success-soft: #11261a;
+    --danger: #fb923c;
+    --danger-strong: #f87171;
+    --danger-soft: #2a160d;
+    --warning: #facc15;
+    --warning-soft: #2a2209;
+    --info: #93c5fd;
+    --info-soft: #111c33;
+
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-md: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 16px -4px rgb(0 0 0 / 0.5);
+  }
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-brand: var(--brand);
+  --color-brand-fg: var(--brand-fg);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-line: var(--brand-line);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-strong: var(--danger-strong);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+
+  --animate-scan: scan 2.4s ease-in-out infinite;
+  --animate-pop: pop 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  --animate-fade: fade 0.2s ease-out;
+}
+
+@keyframes scan {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(calc(var(--scan-size, 256px) - 3px)); }
+}
+@keyframes pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--brand-soft);
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.45);
+    backdrop-filter: blur(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

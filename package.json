@@ -1,0 +1,96 @@
+{
+  "name": "guestle",
+  "version": "1.0.0",
+  "description": "Open-source event registration, QR ticketing and check-in that runs entirely on the Cloudflare free tier.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy",
+    "db:migrate": "wrangler d1 migrations apply DB --local",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.worker.json --noEmit",
+    "test": "vitest run",
+    "cf-typegen": "wrangler types worker/worker-configuration.d.ts --include-env=false",
+    "i18n:check": "node scripts/i18n-check.mjs",
+    "seed": "node scripts/seed-demo.mjs",
+    "check": "npm run typecheck && npm run i18n:check && npm test"
+  },
+  "cloudflare": {
+    "label": "Guestle",
+    "products": [
+      "Workers",
+      "D1"
+    ],
+    "categories": [
+      "storage"
+    ],
+    "bindings": {
+      "APP_SECRET": {
+        "description": "Required. A long random string used to sign sessions and encrypt sensitive answers. Generate one with `openssl rand -hex 32`. **Never change it after launch** or encrypted answers become unreadable."
+      },
+      "OWNER_EMAILS": {
+        "description": "Required. Comma-separated email addresses that become owners (full admin) the first time they sign in, e.g. `you@example.org`."
+      },
+      "EMAIL_PROVIDER": {
+        "description": "Where emails are sent from: `brevo` (300/day free), `resend` (100/day free), `cloudflare` (Email Service, Workers Paid plan) or `console` (log only, for testing)."
+      },
+      "EMAIL_FROM": {
+        "description": "Sender address on a domain you verified with your email provider, e.g. `tickets@example.org`."
+      },
+      "EMAIL_API_KEY": {
+        "description": "API key for Brevo or Resend. Leave blank for `cloudflare` or `console`."
+      },
+      "GOOGLE_CLIENT_ID": {
+        "description": "Optional. Enables *Sign in with Google* for staff. Create an OAuth client at [Google Cloud Console](https://console.cloud.google.com/apis/credentials) with redirect URI `https://<your-domain>/api/auth/google/callback`."
+      },
+      "GOOGLE_CLIENT_SECRET": {
+        "description": "Optional. The secret for the Google OAuth client above."
+      },
+      "TURNSTILE_SITE_KEY": {
+        "description": "Optional. Cloudflare Turnstile site key to protect the public registration form from bots."
+      },
+      "TURNSTILE_SECRET_KEY": {
+        "description": "Optional. Cloudflare Turnstile secret key that pairs with the site key."
+      },
+      "WEBHOOK_SECRET": {
+        "description": "Optional. Bearer token for `POST /api/webhooks/registrations`, used to import registrations from Google Forms, Tally, Typeform or Zapier."
+      }
+    }
+  },
+  "dependencies": {
+    "hono": "^4.13.23",
+    "qrcode-svg": "^1.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.72.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource/great-vibes": "^5.3.0",
+    "@fontsource/playfair-display": "^5.3.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/react-query": "^5.108.4",
+    "@types/qrcode-svg": "^1.1.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "html5-qrcode": "^2.3.8",
+    "lucide-react": "^1.87.0",
+    "pdf-lib": "^1.17.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.3",
+    "sonner": "^2.0.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.171.0"
+  },
+  "allowScripts": {
+    "workerd": true,
+    "esbuild": true
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "guestle",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-11-19",
+  "compatibility_flags": ["nodejs_compat"],
+  "upload_source_maps": true,
+  "observability": { "enabled": true },
+
+  // The React app is served as static assets (free and unmetered on every plan).
+  // Only /api/* invokes the Worker.
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // The only storage Guestle needs. No database_id is required: Wrangler and the
+  // Deploy to Cloudflare button create the database on first deploy.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "guestle",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Sends queued ticket and certificate emails in small batches.
+  // Uses 1 of the 5 Cron Triggers included in the Workers Free plan.
+  "triggers": { "crons": ["* * * * *"] },
+
+  // Non-secret settings. Everything about the event itself (name, dates,
+  // form fields, branding, emails) is edited in the admin panel, not here.
+  "vars": {
+    "OWNER_EMAILS": "",
+    "EMAIL_PROVIDER": "console",
+    "EMAIL_FROM": "",
+    "TURNSTILE_SITE_KEY": "",
+    "APP_URL": "",
+    "EMAIL_BATCH_SIZE": "20",
+    "EMAIL_DAILY_LIMIT": "0"
+  }
+
+  // Cloudflare Email Service (Workers Paid plan): uncomment and set
+  // EMAIL_PROVIDER to "cloudflare".
+  // "send_email": [{ "name": "EMAIL" }]
+}
