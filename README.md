@@ -8,7 +8,7 @@
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/guestle/guestle)
 
-[Features](#features) · [Deploy](#deploy) · [Configuration](#configuration) · [Local development](#local-development) · [Docs](docs/)
+[Features](#features) · [Deploy](#deploy) · [Organiser guide](docs/usage.md) · [Configuration](#configuration) · [Documentation](#documentation) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
@@ -69,7 +69,7 @@ Email is the one thing Cloudflare's free plan doesn't include (Cloudflare Email 
 2. Fill in the variables it asks for. At minimum:
    - `APP_SECRET` — a long random string (`openssl rand -hex 32`). Never change it later.
    - `OWNER_EMAILS` — your email address.
-3. Open your new `*.workers.dev` URL, sign in, and follow **Get your event ready** on the dashboard.
+3. Open your new `*.workers.dev` URL, sign in, and follow **Get your event ready** on the dashboard. The [organiser guide](docs/usage.md) walks through the rest, from the registration form to event-day check-in.
 
 ### From the command line
 
@@ -79,10 +79,11 @@ npm install
 npx wrangler login
 npx wrangler d1 create guestle          # copy the database_id it prints into wrangler.jsonc
 npx wrangler secret put APP_SECRET      # paste the output of: openssl rand -hex 32
+# set OWNER_EMAILS (and your email settings) under "vars" in wrangler.jsonc
 npm run build && npm run deploy
 ```
 
-Then set `OWNER_EMAILS` (and your email settings) under **Workers & Pages → guestle → Settings → Variables**, or in `wrangler.jsonc`, and redeploy. Step-by-step instructions, custom domains and upgrading are in [docs/deploy.md](docs/deploy.md).
+Keep variables in `wrangler.jsonc` rather than the Cloudflare dashboard: every deploy resets them to the file's values. Step-by-step instructions, custom domains and upgrading are in [docs/deploy.md](docs/deploy.md).
 
 ## Configuration
 
@@ -142,6 +143,17 @@ shared/            types, settings schema and translations used by both
 migrations/        D1 schema
 scripts/           demo seed, translation check, Google Forms script
 ```
+
+## Documentation
+
+| Guide | For |
+| --- | --- |
+| [Organiser guide](docs/usage.md) | Running an event: setup, registration form, tickets, door team, check-in day, certificates, troubleshooting |
+| [Deploying](docs/deploy.md) | Installing Guestle on Cloudflare, sign-in, custom domains, upgrades, backups |
+| [Email delivery](docs/email.md) | Choosing and configuring Brevo, Resend or Cloudflare Email Service |
+| [Integrations](docs/integrations.md) | Registration webhook, Google Forms, Turnstile, exports |
+| [Architecture](docs/architecture.md) | How it stays on the free plan, data model, security |
+| [Contributing](CONTRIBUTING.md) | Development setup, project tour, pull requests, translations |
 
 ## Contributing
 
