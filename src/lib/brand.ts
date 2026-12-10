@@ -20,4 +20,4 @@ export function setTitle(...parts: (string | undefined | null)[]) {
 }
 
 /** Where the open-source project lives. Forks: point this at your repository. */
-export const PROJECT_URL = 'https://github.com/guestle/guestle';
+export const PROJECT_URL = 'https://github.com/Kababey/guestle';

@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" role="img" aria-labelledby="title desc">
+  <title id="title">Guestle</title>
+  <desc id="desc">The Guestle logo, a G with a check-in tick, unfolds into the word Guestle: the G's curve spins into the u and both e's and the tick becomes the l. Free, open-source event registration, QR tickets and door check-in on Cloudflare's free tier.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c0b1d"/>
+      <stop offset="1" stop-color="#171441"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="600" cy="200" r="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6366f1" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6d68f5"/>
+      <stop offset="1" stop-color="#4338ca"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.1" fill="#fff" fill-opacity=".07"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    * { transform-box: view-box; transform-origin: 0 0; }
+    .a { animation-duration: 12s; animation-iteration-count: infinite; animation-fill-mode: both;
+         animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
+    .ink { fill: none; stroke: #f4f4ff; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+    .ln { stroke-dasharray: 1 1; animation-name: ln; }
+    text { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+
+    /* Logo tile and the pulse it sends out before unfolding */
+    .tile { opacity: 0; animation-name: tile; }
+    @keyframes tile {
+      0% { opacity: 0; transform: scale(.7); }
+      4%, 17% { opacity: 1; transform: scale(1); }
+      19% { opacity: 1; transform: scale(1.06); }
+      24%, 88% { opacity: 0; transform: scale(1.35); }
+      93%, 97% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(.7); }
+    }
+    .ring { opacity: 0; animation-name: ring; animation-timing-function: ease-out; }
+    @keyframes ring {
+      0%, 17% { opacity: 0; transform: scale(1); }
+      18% { opacity: .8; transform: scale(1); }
+      26%, 100% { opacity: 0; transform: scale(1.9); }
+    }
+    .loop { animation-name: loop; }
+    @keyframes loop { 0%, 97% { opacity: 1; } 100% { opacity: 0; } }
+
+    /* G: the logo's curve, which travels left and gains a crossbar */
+    .g { transform: translate(428.5px, 228px); animation-name: g; }
+    @keyframes g {
+      0%, 20% { transform: translate(600px, 215px); }
+      32%, 82% { transform: translate(428.5px, 228px); }
+      92%, 100% { transform: translate(600px, 215px); }
+    }
+    .g-arc { stroke-dasharray: 88.9 100; transform: rotate(360deg); animation-name: g-arc; }
+    @keyframes g-arc {
+      0%, 3% { opacity: 0; transform: rotate(15deg); stroke-dasharray: 0 100; }
+      3.5% { opacity: 1; }
+      12%, 20% { transform: rotate(15deg); stroke-dasharray: 84.72 100; }
+      32%, 82% { transform: rotate(360deg); stroke-dasharray: 88.9 100; }
+      92%, 100% { transform: rotate(15deg); stroke-dasharray: 84.72 100; }
+    }
+
+    /* Copies of the curve spin out of the G into u, e and e */
+    .mv-u { transform: translate(508.5px, 239px); animation-name: mv-u; }
+    .mv-e1 { transform: translate(577.5px, 239px); animation-name: mv-e1; }
+    .mv-e2 { transform: translate(782.5px, 239px); animation-name: mv-e2; }
+    @keyframes mv-u { 0%, 20% { transform: translate(600px, 215px); } 32%, 82% { transform: translate(508.5px, 239px); } 92%, 100% { transform: translate(600px, 215px); } }
+    @keyframes mv-e1 { 0%, 20% { transform: translate(600px, 215px); } 32%, 82% { transform: translate(577.5px, 239px); } 92%, 100% { transform: translate(600px, 215px); } }
+    @keyframes mv-e2 { 0%, 20% { transform: translate(600px, 215px); } 32%, 82% { transform: translate(782.5px, 239px); } 92%, 100% { transform: translate(600px, 215px); } }
+    .cp-u { stroke-dasharray: 50 100; transform: rotate(-360deg); animation-name: cp-u; }
+    .cp-e1 { stroke-dasharray: 88.9 100; transform: rotate(400deg); animation-name: cp-e1; }
+    .cp-e2 { stroke-dasharray: 88.9 100; transform: rotate(-320deg); animation-name: cp-e2; }
+    @keyframes cp-u {
+      0%, 20%, 92%, 100% { opacity: 0; transform: rotate(15deg) scale(1.4783); stroke-dasharray: 84.72 100; stroke-width: 8.12; }
+      24%, 85% { opacity: 1; }
+      32%, 82% { transform: rotate(-360deg) scale(1); stroke-dasharray: 50 100; stroke-width: 12; }
+    }
+    @keyframes cp-e1 {
+      0%, 20%, 92%, 100% { opacity: 0; transform: rotate(15deg) scale(1.4783); stroke-dasharray: 84.72 100; stroke-width: 8.12; }
+      24%, 85% { opacity: 1; }
+      32%, 82% { transform: rotate(400deg) scale(1); stroke-dasharray: 88.9 100; stroke-width: 12; }
+    }
+    @keyframes cp-e2 {
+      0%, 20%, 92%, 100% { opacity: 0; transform: rotate(15deg) scale(1.4783); stroke-dasharray: 84.72 100; stroke-width: 8.12; }
+      24%, 85% { opacity: 1; }
+      32%, 82% { transform: rotate(-320deg) scale(1); stroke-dasharray: 88.9 100; stroke-width: 12; }
+    }
+
+    /* Strokes that are written in once the curves land: G bar, u stems, e bars, s, t */
+    @keyframes ln {
+      0%, 30% { stroke-dashoffset: 1; }
+      37%, 79% { stroke-dashoffset: 0; }
+      85%, 100% { stroke-dashoffset: 1; }
+    }
+    .ln.late { animation-name: ln-late; }
+    @keyframes ln-late {
+      0%, 32% { stroke-dashoffset: 1; }
+      39%, 78% { stroke-dashoffset: 0; }
+      83%, 100% { stroke-dashoffset: 1; }
+    }
+
+    /* The tick leaves the G, stands up and becomes the l, turning check-in green */
+    .tk { transform: translate(726.5px, 257px); stroke: #4ade80; stroke-width: 12; animation-name: tk; }
+    @keyframes tk {
+      0%, 20% { transform: translate(598.94px, 228.81px); stroke: #fff; stroke-width: 12; }
+      32% { transform: translate(726.5px, 257px); stroke: #4ade80; stroke-width: 12; }
+      68% { stroke-width: 12; }
+      70% { stroke-width: 15; }
+      74%, 82% { transform: translate(726.5px, 257px); stroke: #4ade80; stroke-width: 12; }
+      92%, 100% { transform: translate(598.94px, 228.81px); stroke: #fff; stroke-width: 12; }
+    }
+    .arm { fill: none; stroke-linecap: round; }
+    .arm-s { stroke-dasharray: 18.87 200; transform: rotate(-122deg); animation-name: arm-s; }
+    @keyframes arm-s {
+      0%, 6% { opacity: 0; transform: rotate(-135deg); stroke-dasharray: 0 200; }
+      6.5% { opacity: 1; }
+      10%, 20% { transform: rotate(-135deg); stroke-dasharray: 18.03 200; }
+      32%, 82% { transform: rotate(-122deg); stroke-dasharray: 18.87 200; }
+      92%, 100% { transform: rotate(-135deg); stroke-dasharray: 18.03 200; }
+    }
+    .arm-l { stroke-dasharray: 69.72 200; transform: rotate(-81.75deg); animation-name: arm-l; }
+    @keyframes arm-l {
+      0%, 9% { opacity: 0; transform: rotate(-45deg); stroke-dasharray: 0 200; }
+      9.5% { opacity: 1; }
+      14%, 20% { transform: rotate(-45deg); stroke-dasharray: 51.06 200; }
+      32%, 82% { transform: rotate(-81.75deg); stroke-dasharray: 69.72 200; }
+      92%, 100% { transform: rotate(-45deg); stroke-dasharray: 51.06 200; }
+    }
+
+    /* Introduction */
+    .intro { animation-name: intro; }
+    @keyframes intro {
+      0%, 34% { opacity: 0; transform: translate(0, 10px); }
+      40%, 78% { opacity: 1; transform: translate(0, 0); }
+      83%, 100% { opacity: 0; transform: translate(0, -6px); }
+    }
+    .msg { opacity: 0; }
+    .m1 { animation-name: m1; }
+    .m2 { animation-name: m2; }
+    .m3 { opacity: 1; animation-name: m3; }
+    @keyframes m1 { 0%, 38% { opacity: 0; transform: translate(0, 8px); } 41%, 51% { opacity: 1; transform: translate(0, 0); } 54%, 100% { opacity: 0; transform: translate(0, -8px); } }
+    @keyframes m2 { 0%, 53% { opacity: 0; transform: translate(0, 8px); } 56%, 63% { opacity: 1; transform: translate(0, 0); } 66%, 100% { opacity: 0; transform: translate(0, -8px); } }
+    @keyframes m3 { 0%, 65% { opacity: 0; transform: translate(0, 8px); } 68%, 78% { opacity: 1; transform: translate(0, 0); } 81%, 100% { opacity: 0; transform: translate(0, -8px); } }
+
+    .pill rect { fill: #15133a; stroke: #2e2b63; stroke-width: 2; }
+    .pill text { fill: #8f91c4; }
+    .p1 rect { animation-name: p-on; } .p1 text { animation-name: t-on; }
+    .p2 rect { animation-name: p-on2; } .p2 text { animation-name: t-on2; }
+    .p3 rect { stroke: #4ade80; fill: #12301f; animation-name: p-ok; } .p3 text { fill: #d6ffe4; animation-name: t-ok; }
+    @keyframes p-on { 0%, 41% { stroke: #2e2b63; fill: #15133a; } 43%, 78% { stroke: #818cf8; fill: #221f5a; } 82%, 100% { stroke: #2e2b63; fill: #15133a; } }
+    @keyframes t-on { 0%, 41% { fill: #8f91c4; } 43%, 78% { fill: #ffffff; } 82%, 100% { fill: #8f91c4; } }
+    @keyframes p-on2 { 0%, 55% { stroke: #2e2b63; fill: #15133a; } 57%, 78% { stroke: #818cf8; fill: #221f5a; } 82%, 100% { stroke: #2e2b63; fill: #15133a; } }
+    @keyframes t-on2 { 0%, 55% { fill: #8f91c4; } 57%, 78% { fill: #ffffff; } 82%, 100% { fill: #8f91c4; } }
+    @keyframes p-ok { 0%, 68% { stroke: #2e2b63; fill: #15133a; } 70%, 78% { stroke: #4ade80; fill: #12301f; } 82%, 100% { stroke: #2e2b63; fill: #15133a; } }
+    @keyframes t-ok { 0%, 68% { fill: #8f91c4; } 70%, 78% { fill: #d6ffe4; } 82%, 100% { fill: #8f91c4; } }
+    .runner { opacity: 0; animation-name: runner; animation-timing-function: linear; }
+    @keyframes runner {
+      0%, 41% { opacity: 0; transform: translate(380px, 394px); }
+      42% { opacity: 1; transform: translate(380px, 394px); }
+      56% { transform: translate(600px, 394px); }
+      69% { opacity: 1; transform: translate(820px, 394px); }
+      71%, 100% { opacity: 0; transform: translate(820px, 394px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .a { animation: none !important; }
+    }
+  </style>
+
+  <rect width="1200" height="480" rx="28" fill="url(#bg)"/>
+  <rect width="1200" height="480" rx="28" fill="url(#dots)"/>
+  <rect width="1200" height="480" rx="28" fill="url(#halo)"/>
+  <rect x=".5" y=".5" width="1199" height="479" rx="27.5" fill="none" stroke="#fff" stroke-opacity=".08"/>
+
+  <g transform="translate(600 168) scale(1.3) translate(-600 -228)">
+  <!-- Logo tile -->
+  <g transform="translate(600 215)">
+    <rect class="a ring" x="-68" y="-68" width="136" height="136" rx="34" fill="none" stroke="#818cf8" stroke-width="3"/>
+    <rect class="a tile" x="-68" y="-68" width="136" height="136" rx="34" fill="url(#tile)"/>
+  </g>
+
+  <g class="a loop">
+    <!-- G -->
+    <g class="a g">
+      <path class="a ink g-arc" pathLength="100" d="M34 0A34 34 0 1 1-34 0A34 34 0 1 1 34 0"/>
+      <path class="a ink ln" pathLength="1" d="M34 0H11"/>
+    </g>
+    <!-- u -->
+    <g class="a mv-u">
+      <path class="a ink cp-u" pathLength="100" d="M23 0A23 23 0 1 1-23 0A23 23 0 1 1 23 0"/>
+      <path class="a ink ln" pathLength="1" d="M-23-23V0M23-23V23"/>
+    </g>
+    <!-- e -->
+    <g class="a mv-e1">
+      <path class="a ink cp-e1" pathLength="100" d="M23 0A23 23 0 1 1-23 0A23 23 0 1 1 23 0"/>
+      <path class="a ink ln" pathLength="1" d="M-23 0H23"/>
+    </g>
+    <!-- s -->
+    <path class="a ink ln late" pathLength="1" d="M648.97 220.9A14 11.5 0 1 0 637.5 239A14 11.5 0 1 1 626.03 257.1"/>
+    <!-- t -->
+    <path class="a ink ln late" pathLength="1" d="M678 196V250A12 12 0 0 0 690 262M666 216H694"/>
+    <!-- l: the tick -->
+    <g class="a tk" filter="url(#glow)">
+      <path class="a arm arm-s" d="M0 0H80"/>
+      <path class="a arm arm-l" d="M0 0H80"/>
+    </g>
+    <!-- e -->
+    <g class="a mv-e2">
+      <path class="a ink cp-e2" pathLength="100" d="M23 0A23 23 0 1 1-23 0A23 23 0 1 1 23 0"/>
+      <path class="a ink ln" pathLength="1" d="M-23 0H23"/>
+    </g>
+  </g>
+  </g>
+
+  <!-- Introduction -->
+  <g class="a intro">
+    <text x="600" y="278" text-anchor="middle" font-size="28" font-weight="600" fill="#ececff">Event registration <tspan fill="#6d6af0" font-weight="400">–</tspan> QR tickets <tspan fill="#6d6af0" font-weight="400">–</tspan> Door check-in</text>
+  </g>
+  <text class="a msg m1" x="600" y="318" text-anchor="middle" font-size="20" fill="#a3a5d6">Runs entirely on Cloudflare's free tier. No servers, no bills.</text>
+  <text class="a msg m2" x="600" y="318" text-anchor="middle" font-size="20" fill="#a3a5d6">Form builder <tspan fill="#6d6af0" font-weight="400">–</tspan> Emailed QR tickets <tspan fill="#6d6af0" font-weight="400">–</tspan> Phone-camera scanner</text>
+  <text class="a msg m3" x="600" y="318" text-anchor="middle" font-size="20" fill="#a3a5d6">Attendance certificates <tspan fill="#6d6af0" font-weight="400">–</tspan> Staff roles <tspan fill="#6d6af0" font-weight="400">–</tspan> Multilingual</text>
+
+  <g class="a intro">
+    <path d="M475 394H505M695 394H725" stroke="#2e2b63" stroke-width="2" stroke-dasharray="4 5"/>
+    <circle class="a runner" r="5" fill="#c7d2fe" filter="url(#glow)"/>
+    <g class="pill p1"><rect class="a" x="285" y="374" width="190" height="40" rx="20"/><text class="a" x="380" y="400" text-anchor="middle" font-size="17" font-weight="600">Register</text></g>
+    <g class="pill p2"><rect class="a" x="505" y="374" width="190" height="40" rx="20"/><text class="a" x="600" y="400" text-anchor="middle" font-size="17" font-weight="600">Get a QR Ticket</text></g>
+    <g class="pill p3"><rect class="a" x="725" y="374" width="190" height="40" rx="20"/><text class="a" x="820" y="400" text-anchor="middle" font-size="17" font-weight="600">Checked In</text></g>
+  </g>
+</svg>

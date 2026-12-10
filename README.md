@@ -1,12 +1,10 @@
 <div align="center">
 
-<img src="public/favicon.svg" width="64" height="64" alt="" />
-
-# Guestle
+<img src="docs/assets/banner.svg" width="100%" alt="Guestle: free, open-source event registration, QR tickets and door check-in" />
 
 **Free, open-source event registration, QR tickets and door check-in that runs entirely on Cloudflare's free tier.**
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/guestle/guestle)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Kababey/guestle)
 
 [Features](#features) · [Deploy](#deploy) · [Organiser guide](docs/usage.md) · [Configuration](#configuration) · [Documentation](#documentation) · [Contributing](CONTRIBUTING.md)
 
@@ -74,7 +72,7 @@ Email is the one thing Cloudflare's free plan doesn't include (Cloudflare Email 
 ### From the command line
 
 ```bash
-git clone https://github.com/guestle/guestle.git && cd guestle
+git clone https://github.com/Kababey/guestle.git && cd guestle
 npm install
 npx wrangler login
 npx wrangler d1 create guestle          # copy the database_id it prints into wrangler.jsonc

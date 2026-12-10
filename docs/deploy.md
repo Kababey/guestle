@@ -19,7 +19,7 @@ Every push to your repository's main branch now redeploys automatically ([Worker
 ## Option B — Command line
 
 ```bash
-git clone https://github.com/guestle/guestle.git
+git clone https://github.com/Kababey/guestle.git
 cd guestle
 npm install
 npx wrangler login
