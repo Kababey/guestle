@@ -19,7 +19,7 @@
   <img src="docs/screenshots/mobile.jpg" alt="Phone screens: the check-in scanner, a successful scan, a ticket and the event page" width="100%" />
 </p>
 
-Guestle started life as the check-in system of the **ODTÜ Milli Teknoloji Zirvesi** (METU National Technology Summit), where it registered and admitted hundreds of guests with fifteen volunteers scanning tickets at the door. This version is generic: every event detail lives in the admin panel, so any club, school, conference or community can run it for their own event — for free.
+Guestle started life as the check-in system of the **Milli Teknoloji Zirvesi** (National Technology Summit), where it registered and admitted hundreds of guests with fifteen volunteers scanning tickets at the door. This version is generic: every event detail lives in the admin panel, so any club, school, conference or community can run it for their own event — for free.
 
 ## Features
 
